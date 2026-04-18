@@ -26,7 +26,13 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*.local
+.env*
+
+# root reference docs
+/*.md
+
+# local artifacts
+.artifacts/
 
 # vercel
 .vercel
@@ -34,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local service data
+supabase/

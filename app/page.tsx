@@ -1,101 +1,128 @@
-import Image from "next/image";
+import { redirect } from "next/navigation";
+import { RobloxSignInButton } from "@/components/RobloxSignInButton";
+import { getAuthSession, isAuthConfigured } from "@/lib/auth";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const session = await getAuthSession();
+
+  if (session?.user?.id) {
+    redirect("/places");
+  }
+
+  const authConfigured = isAuthConfigured();
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <main className="min-h-screen bg-gradient-to-b from-[#eef6ff] via-white to-[#f4f9ff] px-6">
+      {/* Header */}
+      <header className="mx-auto flex max-w-5xl items-center justify-between py-6">
+        <span className="text-lg font-bold tracking-tight text-[#1D75E0]">RoBase</span>
+        <span className="text-sm text-gray-400">DataStore editor for Roblox</span>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero */}
+      <section className="mx-auto mt-20 max-w-3xl text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#1D75E0]">RoBase</p>
+        <h1 className="mt-5 text-6xl font-bold tracking-tight text-gray-900 sm:text-7xl">
+          Edit DataStores
+          <br />
+          with{" "}
+          <span className="italic text-[#1D75E0]">Confidence</span>
+        </h1>
+        <p className="mt-6 text-lg leading-8 text-gray-500">
+          Sign in once, attach your universes, and manage DataStores from any device.
+          <br />
+          API keys stay encrypted on the server — they never touch the browser.
+        </p>
+      </section>
+
+      {/* Sign-in CTA */}
+      <div className="mx-auto mt-10 flex flex-col items-center gap-3">
+        <RobloxSignInButton />
+        {!authConfigured && (
+          <p className="text-xs text-amber-500">
+            Auth env vars not configured — sign-in will fail until they are set.
+          </p>
+        )}
+      </div>
+
+      {/* Feature cards */}
+      <div className="mx-auto mt-20 max-w-4xl grid gap-4 sm:grid-cols-3">
+        <div className="rounded-3xl bg-blue-50 p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">
+            Identity
+          </p>
+          <p className="mt-3 text-base font-semibold text-gray-900">Roblox OAuth</p>
+          <p className="mt-2 text-sm leading-6 text-gray-500">
+            Persistent user identity instead of one browser session.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <div className="rounded-3xl bg-blue-50 p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">
+            Storage
+          </p>
+          <p className="mt-3 text-base font-semibold text-gray-900">Multi-place vault</p>
+          <p className="mt-2 text-sm leading-6 text-gray-500">
+            One account can manage multiple universes with separate keys.
+          </p>
+        </div>
+        <div className="rounded-3xl bg-blue-50 p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">
+            Security
+          </p>
+          <p className="mt-3 text-base font-semibold text-gray-900">Server-only keys</p>
+          <p className="mt-2 text-sm leading-6 text-gray-500">
+            Keys are encrypted at rest and resolved only inside proxy routes.
+          </p>
+        </div>
+      </div>
+
+      {/* How it works */}
+      <div className="mx-auto mt-8 mb-20 max-w-4xl">
+        <div className="rounded-3xl border border-blue-100 bg-white p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue-300">
+            How it works
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <div className="flex gap-4">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-[#1D75E0]">
+                1
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-gray-900">Sign in with Roblox</p>
+                <p className="mt-1 text-sm leading-6 text-gray-500">
+                  RoBase links your identity via OAuth and stores the user record in Supabase.
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-[#1D75E0]">
+                2
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-gray-900">Add a place</p>
+                <p className="mt-1 text-sm leading-6 text-gray-500">
+                  Enter a universe ID and Open Cloud key. It&apos;s verified, encrypted, and saved
+                  server-side.
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-[#1D75E0]">
+                3
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-gray-900">Edit safely</p>
+                <p className="mt-1 text-sm leading-6 text-gray-500">
+                  The editor sends only the universe ID. Proxy routes decrypt the key server-side
+                  and forward requests to Roblox.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }
